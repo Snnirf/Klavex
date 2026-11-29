@@ -1,5 +1,6 @@
 const APP_NAME = 'KlaVex';
 const PERSONNEL = { user: 'admin', pass: 'admin123' };
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 const ymd = (daysAgo = 0) => {
   const d = new Date();
@@ -18,13 +19,14 @@ const DB = {
     { sid: '2023-00123-BN-0', name: 'Rose Panagsagan',              section: 'BSCPE 4-1', registered: false }
   ],
   rooms: [
-   
+    
     { id: 'R101',  name: 'Room 101',         type: 'Classroom',  available: true },
     { id: 'R102',  name: 'Room 102',         type: 'Classroom',  available: true },
     { id: 'R103',  name: 'Room 103',         type: 'Classroom',  available: false },
     { id: 'CL104', name: 'Computer Lab 104', type: 'Laboratory', available: true },
     { id: 'CL105', name: 'Computer Lab 105', type: 'Laboratory', available: false },
 
+    
     { id: 'R201',  name: 'Room 201',         type: 'Classroom',  available: true },
     { id: 'R202',  name: 'Room 202',         type: 'Classroom',  available: false },
     { id: 'R203',  name: 'Room 203',         type: 'Classroom',  available: true },
@@ -49,42 +51,33 @@ const DB = {
     { id: 'A3', name: 'Extension cord', total: 2, available: false }
   ],
   schedules: [
- 
-    { id: 1,  room: 'R101',  section: 'BSIT 4-1', day: 'Mon', start: '08:00', end: '10:00' },
-    { id: 2,  room: 'CL104', section: 'BSIT 4-1', day: 'Tue', start: '13:00', end: '16:00' },
-    { id: 3,  room: 'R201',  section: 'BSIT 4-1', day: 'Wed', start: '09:00', end: '11:00' },
-    { id: 4,  room: 'R301',  section: 'BSIT 4-1', day: 'Thu', start: '10:00', end: '12:00' },
-    { id: 5,  room: 'CL304', section: 'BSIT 4-1', day: 'Fri', start: '13:00', end: '16:00' },
-    { id: 6,  room: 'R401',  section: 'BSIT 4-1', day: 'Mon', start: '14:00', end: '16:00' },
 
-    { id: 7,  room: 'R102',  section: 'BSCPE 4-1', day: 'Tue', start: '08:00', end: '10:00' },
-    { id: 8,  room: 'R203',  section: 'BSCPE 4-1', day: 'Wed', start: '13:00', end: '15:00' },
-    { id: 9,  room: 'CL204', section: 'BSCPE 4-1', day: 'Thu', start: '13:00', end: '16:00' },
-    { id: 10, room: 'R302',  section: 'BSCPE 4-1', day: 'Fri', start: '08:00', end: '10:00' },
-    { id: 11, room: 'R403',  section: 'BSCPE 4-1', day: 'Sat', start: '09:00', end: '12:00' },
-    { id: 12, room: 'CL404', section: 'BSCPE 4-1', day: 'Sat', start: '13:00', end: '16:00' }
-  ],
-  accessories: [
-    { id: 'A1', name: 'HDMI cable',     total: 9, available: true },
-    { id: 'A2', name: 'TV remote',      total: 7, available: true },
-    { id: 'A3', name: 'Extension cord', total: 2, available: false }
+    { id: 1, room: 'R101',  section: 'BSIT 4-1', day: 'Mon', start: '8:00 AM',  end: '10:30 AM' },
+    { id: 2, room: 'CL104', section: 'BSIT 4-1', day: 'Tue', start: '1:00 PM',  end: '4:00 PM' },
+    { id: 3, room: 'R201',  section: 'BSIT 4-1', day: 'Wed', start: '9:30 AM',  end: '12:00 PM' },
+    { id: 4, room: 'CL304', section: 'BSIT 4-1', day: 'Thu', start: '5:00 PM',  end: '8:00 PM' },
+
+    { id: 5, room: 'R102',  section: 'BSCPE 4-1', day: 'Tue', start: '8:30 AM',  end: '11:00 AM' },
+    { id: 6, room: 'R203',  section: 'BSCPE 4-1', day: 'Wed', start: '2:00 PM',  end: '4:30 PM' },
+    { id: 7, room: 'CL204', section: 'BSCPE 4-1', day: 'Thu', start: '10:30 AM', end: '1:00 PM' },
+    { id: 8, room: 'CL404', section: 'BSCPE 4-1', day: 'Fri', start: '5:00 PM',  end: '8:00 PM' }
   ],
   reqs: [
-    { id: 'TX-0001', sid: '2023-00494-BN-0', name: 'Rachelle Ann Yia', room: 'R205', acc: ['HDMI cable'],
+    { id: 'TX-0001', sid: '2023-00494-BN-0', name: 'Rachelle Ann Yia', room: 'R203', acc: ['HDMI cable'],
       status: 'approved', kioskState: 'ACTIVE BORROWING', returned: false, date: ymd(1), time: '7:40 AM', code: 'KT-7K2Q9',
-      qrWindow: '08:30 – 11:30 (30 mins before to 30 mins after class)' },
-    { id: 'TX-0002', sid: '2023-00020-BN-0', name: 'Candice Valdecanas', room: 'CL2', acc: [],
+      qrWindow: '1:30 PM – 5:00 PM (30 mins before to 30 mins after class)' },
+    { id: 'TX-0002', sid: '2023-00020-BN-0', name: 'Candice Valdecanas', room: 'CL204', acc: [],
       status: 'pending', kioskState: '', returned: false, date: ymd(0), time: '8:05 AM',
       note: 'Schedule does not match – Forwarded to Authorized Personnel review' },
-    { id: 'TX-0003', sid: '2023-00475-BN-0', name: 'Karel Mirana', room: 'CL2', acc: ['TV remote'],
+    { id: 'TX-0003', sid: '2023-00475-BN-0', name: 'Karel Mirana', room: 'CL204', acc: ['TV remote'],
       status: 'approved', kioskState: 'RETURNED', returned: true, date: ymd(3), time: '1:10 PM', code: 'KT-3M8D1',
-      qrWindow: '09:30 – 13:30 (30 mins before to 30 mins after class)' },
-    { id: 'TX-0004', sid: '2023-00123-BN-0', name: 'Rose Panagsagan', room: 'R204', acc: [],
+      qrWindow: '10:00 AM – 1:30 PM (30 mins before to 30 mins after class)' },
+    { id: 'TX-0004', sid: '2023-00123-BN-0', name: 'Rose Panagsagan', room: 'R101', acc: [],
       status: 'rejected', kioskState: '', returned: false, date: ymd(2), time: '9:15 AM',
       note: 'INVALID: Student ID number is not registered.' },
-    { id: 'TX-0005', sid: '2023-00073-BN-0', name: 'John Gabriel Victoriano', room: 'CL1', acc: ['HDMI cable'],
+    { id: 'TX-0005', sid: '2023-00073-BN-0', name: 'John Gabriel Victoriano', room: 'CL104', acc: ['HDMI cable'],
       status: 'approved', kioskState: 'RETURNED', returned: true, date: ymd(5), time: '12:50 PM', code: 'KT-9X4B2',
-      qrWindow: '12:30 – 16:30 (30 mins before to 30 mins after class)' }
+      qrWindow: '12:30 PM – 4:30 PM (30 mins before to 30 mins after class)' }
   ],
   reports: [
     {
@@ -92,8 +85,8 @@ const DB = {
       sid: '2023-00494-BN-0',
       name: 'Rachelle Ann Yia',
       category: 'Kiosk Door Did Not Auto-Open',
-      room: 'Room 205',
-      message: 'Scanned my QR code at the kiosk for Room 205, status updated but the compartment door did not auto-open.',
+      room: 'Room 203',
+      message: 'Scanned my QR code at the kiosk for Room 203, status updated but the compartment door did not auto-open.',
       date: ymd(0),
       time: '8:15 AM',
       read: false,
@@ -165,16 +158,70 @@ const newTx = () => 'TX-' + String(DB.reqs.length + 1).padStart(4, '0');
 const newRp = () => 'RP-' + String(DB.reports.length + 1).padStart(3, '0');
 const newCode = () => 'KT-' + Math.random().toString(36).slice(2, 7).toUpperCase();
 
-function shiftMinutes(hhmm, mins) {
-  const [h, m] = hhmm.split(':').map(Number);
-  const total = (h * 60 + m + mins + 1440) % 1440;
-  return String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+function parseClockToMinutes(timeStr) {
+  if (!timeStr) return null;
+  const raw = String(timeStr).trim();
+
+  const ampmMatch = raw.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (ampmMatch) {
+    let h = parseInt(ampmMatch[1], 10);
+    const m = parseInt(ampmMatch[2], 10);
+    const mer = ampmMatch[3].toUpperCase();
+    if (h < 1 || h > 12 || m < 0 || m > 59) return null;
+    if (mer === 'AM') h = h === 12 ? 0 : h;
+    else h = h === 12 ? 12 : h + 12;
+    return h * 60 + m;
+  }
+
+  const hmMatch = raw.match(/^(\d{1,2}):(\d{2})$/);
+  if (hmMatch) {
+    const h = parseInt(hmMatch[1], 10);
+    const m = parseInt(hmMatch[2], 10);
+    if (h < 0 || h > 23 || m < 0 || m > 59) return null;
+    return h * 60 + m;
+  }
+
+  return null;
+}
+
+function formatMinutes12(mins) {
+  const norm = ((mins % 1440) + 1440) % 1440;
+  const h24 = Math.floor(norm / 60);
+  const m = norm % 60;
+  const mer = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return `${h12}:${String(m).padStart(2, '0')} ${mer}`;
+}
+
+function fmtTimeAmPm(timeStr) {
+  const mins = parseClockToMinutes(timeStr);
+  return mins === null ? esc(timeStr) : formatMinutes12(mins);
+}
+
+function shiftMinutes(timeStr, mins) {
+  const base = parseClockToMinutes(timeStr);
+  if (base === null) return fmtTimeAmPm(timeStr);
+  return formatMinutes12(base + mins);
 }
 
 function getQrWindow(roomId, section) {
   const sched = DB.schedules.find((s) => s.room === roomId && s.section === section);
   if (!sched) return '30 mins before class until 30 mins after class';
   return `${shiftMinutes(sched.start, -30)} – ${shiftMinutes(sched.end, 30)} (30 mins before to 30 mins after class)`;
+}
+
+function isScheduleActiveNow(roomId, section, now = new Date()) {
+  const currentDay = DAYS[now.getDay()];
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+
+  return DB.schedules.some((s) => {
+    if (s.room !== roomId || s.section !== section) return false;
+    if (s.day !== currentDay) return false;
+    const startMins = parseClockToMinutes(s.start);
+    const endMins = parseClockToMinutes(s.end);
+    if (startMins === null || endMins === null) return false;
+    return nowMins >= startMins - 30 && nowMins <= endMins + 30;
+  });
 }
 
 function toast(message) {
@@ -202,7 +249,6 @@ const cards = (list) => `
     ${list.map(([n, l]) => `<div class="card"><b>${n}</b><span>${l}</span></div>`).join('')}
   </div>`;
 
-/* Self-Contained Offline QR Code Generator */
 const QRGen = (() => {
   const EXP = new Uint8Array(512);
   const LOG = new Uint8Array(256);
@@ -396,7 +442,6 @@ const QRGen = (() => {
   return { toCanvas };
 })();
 
-/* Floating Side Button + Modal for Student Problem Reports */
 function studentReportWidget() {
   if (!S.student || !S.route.startsWith('s-')) return '';
 
@@ -469,7 +514,7 @@ function studentReportWidget() {
           </div>
 
           <label for="rp-msg">Details / Message</label>
-          <textarea id="rp-msg" rows="3" placeholder="Example: Scanned my QR code for Room 205, but the compartment door did not auto-open..."></textarea>
+          <textarea id="rp-msg" rows="3" placeholder="Example: Scanned my QR code for Room 203, but the compartment door did not auto-open..."></textarea>
 
           <div class="row" style="margin-top:14px">
             <button class="btn" data-act="submit-report">Send Report to Personnel</button>
@@ -609,7 +654,7 @@ function roomInfo(id) {
   const r = roomOf(id);
   if (!r) return '';
   const sched = DB.schedules.filter((x) => x.room === id)
-    .map((x) => `${x.section} ${x.day} ${x.start}–${x.end}`).join('; ');
+    .map((x) => `${x.section} · ${x.day} ${fmtTimeAmPm(x.start)} – ${fmtTimeAmPm(x.end)}`).join('; ');
   return `
     <b>${r.name}</b> · ${r.type}<br>
     Key: ${isFree(r) ? badge('approved', 'Available') : badge('rejected', 'Not available')}<br>
@@ -666,7 +711,8 @@ function submitRequest() {
 
   const hasUnreturned = unreturned(u.sid).length > 0;
   const keyAvailable = isFree(room);
-  const scheduleMatches = DB.schedules.some((s) => s.room === roomId && s.section === u.section);
+  const hasSectionRoomSched = DB.schedules.some((s) => s.room === roomId && s.section === u.section);
+  const scheduleMatches = isScheduleActiveNow(roomId, u.section);
   const equipmentAvailable = acc.every((name) => {
     const item = DB.accessories.find((a) => a.name === name);
     return item && isAccFree(item);
@@ -675,7 +721,7 @@ function submitRequest() {
   const checks = [
     { label: 'No unreturned items',            ok: !hasUnreturned },
     { label: 'Key available',                  ok: keyAvailable },
-    { label: 'Schedule matches',               ok: scheduleMatches },
+    { label: 'Schedule matches (day & time)',  ok: scheduleMatches },
     { label: 'Added equipment/s available',    ok: equipmentAvailable }
   ];
 
@@ -693,7 +739,9 @@ function submitRequest() {
     req.note = 'Key not available – Forwarded to Authorized Personnel review';
   } else if (!scheduleMatches) {
     req.status = 'pending';
-    req.note = 'Schedule does not match – Forwarded to Authorized Personnel review';
+    req.note = hasSectionRoomSched
+      ? 'Outside scheduled day/time window – Forwarded to Authorized Personnel review'
+      : 'Schedule does not match – Forwarded to Authorized Personnel review';
   } else if (!equipmentAvailable) {
     req.status = 'pending';
     req.note = 'Added equipment unavailable (0 left) – Forwarded to Authorized Personnel review';
@@ -1012,7 +1060,7 @@ function pRooms() {
 
 function pSchedules() {
   const rows = DB.schedules.map((s) => tr([
-    rname(s.room), esc(s.section), s.day, `${s.start}–${s.end}`,
+    rname(s.room), esc(s.section), s.day, `${fmtTimeAmPm(s.start)} – ${fmtTimeAmPm(s.end)}`,
     `<button class="btn ghost sm" data-act="del-sched" data-id="${s.id}">Delete</button>`
   ])).join('');
 
@@ -1027,8 +1075,8 @@ function pSchedules() {
         <div><label for="s-sec">Section</label><input id="s-sec" type="text" placeholder="BSIT 4-1"></div>
         <div><label for="s-day">Day</label>
           <select id="s-day">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => `<option>${d}</option>`).join('')}</select></div>
-        <div><label for="s-start">Start</label><input id="s-start" type="text" placeholder="08:00"></div>
-        <div><label for="s-end">End</label><input id="s-end" type="text" placeholder="10:00"></div>
+        <div><label for="s-start">Start</label><input id="s-start" type="text" placeholder="8:00 AM"></div>
+        <div><label for="s-end">End</label><input id="s-end" type="text" placeholder="10:00 AM"></div>
       </div>
       <div class="row" style="margin-top:16px"><button class="btn" data-act="add-sched">Add schedule</button></div>
     </div>`;
@@ -1208,7 +1256,6 @@ function downloadQrImage() {
   toast('Unable to download QR image.');
 }
 
-/* Copies each column title onto its cells so tables can turn into cards on phones */
 function labelTables() {
   document.querySelectorAll('.wrap table').forEach((tb) => {
     const heads = [...tb.querySelectorAll('thead th')].map((th) => th.textContent.trim());
@@ -1427,8 +1474,28 @@ document.addEventListener('click', (e) => {
     }
 
     case 'add-sched': {
-      if (!v('s-sec') || !v('s-start') || !v('s-end')) return toast('Fill in all fields.');
-      DB.schedules.push({ id: Date.now(), room: v('s-room'), section: v('s-sec'), day: v('s-day'), start: v('s-start'), end: v('s-end') });
+      const startRaw = v('s-start');
+      const endRaw = v('s-end');
+      if (!v('s-sec') || !startRaw || !endRaw) return toast('Fill in all fields.');
+      const startMins = parseClockToMinutes(startRaw);
+      const endMins = parseClockToMinutes(endRaw);
+      if (startMins === null || endMins === null) {
+        return toast('Use valid AM/PM time format (e.g. 8:00 AM or 5:00 PM).');
+      }
+      if (startMins < 480 || endMins > 1200) {
+        return toast('Schedule must be between 8:00 AM and 8:00 PM.');
+      }
+      if (endMins <= startMins) {
+        return toast('End time must be later than start time.');
+      }
+      DB.schedules.push({
+        id: Date.now(),
+        room: v('s-room'),
+        section: v('s-sec'),
+        day: v('s-day'),
+        start: formatMinutes12(startMins),
+        end: formatMinutes12(endMins)
+      });
       toast('Schedule added'); return render();
     }
 
@@ -1490,7 +1557,6 @@ window.addEventListener('hashchange', () => {
 
 render();
 
-/* Enter key triggers the primary action button inside forms/panels */
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter') return;
   const el = e.target;
