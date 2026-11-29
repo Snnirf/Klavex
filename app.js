@@ -147,8 +147,8 @@ function toast(message) {
   setTimeout(() => t.remove(), 2600);
 }
 
-const table = (heads, rows, bodyId = '') => `
-  <div class="wrap">
+const table = (heads, rows, bodyId = '', stack = true) => `
+  <div class="wrap${stack ? ' stackable' : ''}">
     <table>
       <thead><tr>${heads.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
       <tbody ${bodyId ? `id="${bodyId}"` : ''}>
@@ -548,11 +548,11 @@ function sDashboard() {
       <div class="resource-grid">
         <div>
           <h3 class="sub-heading">Room Keys</h3>
-          ${table(['Room', 'Type', 'Key'], roomRows)}
+          ${table(['Room', 'Type', 'Key'], roomRows, '', false)}
         </div>
         <div>
           <h3 class="sub-heading">Equipment / Accessories</h3>
-          ${table(['Equipment', 'Stock', 'Status'], accRows)}
+          ${table(['Equipment', 'Stock', 'Status'], accRows, '', false)}
         </div>
       </div>
     </div>
@@ -1173,6 +1173,18 @@ function downloadQrImage() {
   toast('Unable to download QR image.');
 }
 
+/* Copies each column title onto its cells so tables can turn into cards on phones */
+function labelTables() {
+  document.querySelectorAll('.wrap table').forEach((tb) => {
+    const heads = [...tb.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    tb.querySelectorAll('tbody tr').forEach((row) => {
+      [...row.children].forEach((td, i) => {
+        if (heads[i]) td.setAttribute('data-label', heads[i]);
+      });
+    });
+  });
+}
+
 function render() {
   let route = location.hash.slice(1) || 'home';
   if (!PAGES[route]) route = 'home';
@@ -1189,6 +1201,7 @@ function render() {
   app.innerHTML = (route.startsWith('p-') ? personnelShell(route, html) : html) + studentReportWidget();
   if (!S.reportOpen) window.scrollTo(0, 0);
   renderQrCode();
+  labelTables();
 }
 
 const timeNow = () => new Date().toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' });
@@ -1433,6 +1446,7 @@ document.addEventListener('input', (e) => {
   S.q = e.target.value;
   document.getElementById('rows').innerHTML =
     studentRows() || '<tr><td colspan="5">No matching students.</td></tr>';
+  labelTables();
 });
 
 window.addEventListener('hashchange', () => {
