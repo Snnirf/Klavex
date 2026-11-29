@@ -451,7 +451,7 @@ function studentReportWidget() {
 function home() {
   return `
     <section class="hero">
-      <h1>${APP_NAME}: room keys, without the paperwork.</h1>
+      <h1>${APP_NAME}: Room keys, without the paperwork.</h1>
       <p>
         Request a room key or equipment online, get checked automatically,
         and pick it up with a QR code at the kiosk. No logbooks, no ID deposits.
