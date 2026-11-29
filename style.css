@@ -1,4 +1,4 @@
-@import url('https://googleapis.com');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
 
 :root {
   --bg: #FAF8F8;
@@ -363,8 +363,10 @@ textarea:focus {
   outline: none;
 }
 
+/* Equipment checkboxes */
 .chk {
   display: flex;
+  justify-content: flex-start;
   gap: 10px;
   align-items: center;
   font-weight: 500;
@@ -388,6 +390,30 @@ textarea:focus {
   margin: 0;
   cursor: pointer;
   flex-shrink: 0;
+}
+
+.chk .badge {
+  margin-left: auto;
+}
+
+/* 0 stock: visible pero hindi clickable */
+.chk.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.chk.disabled:hover {
+  border-color: var(--line);
+}
+
+.chk.disabled .chk-name {
+  text-decoration: line-through;
+}
+
+.chk.disabled input {
+  cursor: not-allowed;
 }
 
 .hint {
@@ -1077,6 +1103,26 @@ ol.steps-list {
   line-height: 1.65;
 }
 
+/* Admin: edit stock */
+.qty-edit {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.qty-edit input[type="number"] {
+  width: 76px;
+  margin: 0;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+
+/* Laptop / malaking screen */
+@media (min-width: 1100px) {
+  .resource-grid { gap: 28px; }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+}
+
 /* Mobile / Cellphone Dedicated Polish */
 @media (max-width: 600px) {
   .top-in {
@@ -1116,4 +1162,30 @@ ol.steps-list {
   .chk {
     flex-wrap: wrap;
   }
+
+  /* Dagdag na phone fixes */
+  main { padding-bottom: 110px; }
+
+  .resource-box table { min-width: 0; }
+  .resource-box td,
+  .resource-box th { white-space: normal; padding: 8px; }
+
+  .row > .btn.lg { width: 100%; }
+
+  .alert-banner { flex-direction: column; align-items: flex-start; }
+  .alert-banner .btn { width: 100%; }
+
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal-box {
+    border-radius: 18px 18px 0 0;
+    max-height: 92dvh;
+  }
+
+  .fab-report { right: 10px; padding: 10px 14px; }
+
+  dl.info { grid-template-columns: 1fr; gap: 2px; }
+  dl.info dd { margin-bottom: 8px; }
+
+  .menu button { font-size: 12.5px; }
+  table { font-size: 12.5px; }
 }
