@@ -1,4 +1,4 @@
-const APP_NAME = 'KeyTrack';
+const APP_NAME = 'KlaVex';
 const PERSONNEL = { user: 'admin', pass: 'admin123' };
 
 const ymd = (daysAgo = 0) => {
@@ -513,7 +513,7 @@ function sDashboard() {
     return tr([
       a.name,
       `${avail} / ${a.total} left`,
-      isAccFree(a) ? badge('approved', `${avail} Available`) : badge('rejected', 'Not available')
+      isAccFree(a) ? badge('approved', `${avail} Available`) : badge('rejected', 'Out of stock')
     ]);
   }).join('');
 
@@ -586,14 +586,15 @@ function sRequest() {
     ? freeRooms.map((r) => `<option value="${r.id}">${r.name} (${r.type})</option>`).join('')
     : '<option value="" disabled selected>No available rooms right now</option>';
 
+  /* Equipment na 0 stock: visible pa rin pero disabled / hindi clickable */
   const accBoxes = DB.accessories.map((a) => {
     const avail = accAvailableCount(a);
     const ok = isAccFree(a);
-    return `<label class="chk">
-      <input type="checkbox" name="acc" value="${esc(a.name)}">
-      <span>${esc(a.name)}</span>
-      <span class="badge ${ok ? 'b-approved' : 'b-rejected'}" style="margin-left:auto">
-        ${ok ? `${avail} available` : '0 available (Requires Review)'}
+    return `<label class="chk ${ok ? '' : 'disabled'}" ${ok ? '' : 'aria-disabled="true"'}>
+      <input type="checkbox" name="acc" value="${esc(a.name)}" ${ok ? '' : 'disabled'}>
+      <span class="chk-name">${esc(a.name)}</span>
+      <span class="badge ${ok ? 'b-approved' : 'b-rejected'}">
+        ${ok ? `${avail} available` : 'Out of stock'}
       </span>
     </label>`;
   }).join('');
@@ -625,7 +626,7 @@ function submitRequest() {
   const roomId = v('room');
   const room = roomOf(roomId);
   if (!room) return toast('Please select an available room.');
-  const acc = [...document.querySelectorAll('[name=acc]:checked')].map((c) => c.value);
+  const acc = [...document.querySelectorAll('[name=acc]:checked:not(:disabled)')].map((c) => c.value);
 
   const hasUnreturned = unreturned(u.sid).length > 0;
   const keyAvailable = isFree(room);
@@ -936,6 +937,14 @@ function pRooms() {
       a.name,
       `${avail} / ${a.total} available`,
       a.available ? badge('approved', 'Available') : badge('rejected', 'Unavailable'),
+      `<div class="qty-edit">
+         <input type="number" id="add-${a.id}" min="1" placeholder="+ qty" aria-label="Add stock for ${esc(a.name)}">
+         <button class="btn sm" data-act="add-stock" data-id="${a.id}">Add</button>
+       </div>`,
+      `<div class="qty-edit">
+         <input type="number" id="set-${a.id}" min="0" value="${a.total}" aria-label="Set total for ${esc(a.name)}">
+         <button class="btn ghost sm" data-act="set-stock" data-id="${a.id}">Set total</button>
+       </div>`,
       `<button class="btn ghost sm" data-act="toggle-acc" data-id="${a.id}">
          ${a.available ? 'Mark unavailable' : 'Mark available'}</button>`
     ]);
@@ -956,7 +965,7 @@ function pRooms() {
     </div>
 
     <h2 class="sec">Accessories</h2>
-    ${table(['Accessory', 'Stock', 'Availability', ''], accRows)}
+    ${table(['Accessory', 'Stock', 'Availability', 'Add stock', 'Set total', ''], accRows)}
     <div class="panel">
       <div class="form-grid">
         <div><label for="a-name">Accessory name</label><input id="a-name" type="text" placeholder="VGA cable"></div>
@@ -1182,6 +1191,8 @@ function render() {
   renderQrCode();
 }
 
+const timeNow = () => new Date().toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' });
+
 document.addEventListener('click', (e) => {
   if (e.target.dataset && e.target.dataset.act === 'close-report-bg') {
     S.reportOpen = false;
@@ -1260,142 +1271,176 @@ document.addEventListener('click', (e) => {
         id: newRp(),
         sid: S.student.sid,
         name: S.student.name,
-        
-category: v('rp-cat'),
-room: v('rp-room'),
-message: msg,
-date: ymd(0),
-time: new Date().toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' }),
-read: false,
-studentUnread: false,
-resolved: false,
-replies: []
+        category: v('rp-cat'),
+        room: v('rp-room'),
+        message: msg,
+        date: ymd(0),
+        time: timeNow(),
+        read: false,
+        studentUnread: false,
+        resolved: false,
+        replies: []
+      });
+      toast('Problem report sent! Authorized Personnel has been notified.');
+      return render();
+    }
+
+    case 'reply-report': {
+      const rp = DB.reports.find((x) => x.id === id);
+      const replyText = v('reply-' + id);
+      if (!replyText) return toast('Please enter a reply message first.');
+      if (rp) {
+        rp.replies.push({ text: replyText, date: ymd(0), time: timeNow() });
+        rp.read = true;
+        rp.studentUnread = true;
+      }
+      toast('Reply sent to student!');
+      return render();
+    }
+
+    case 'resolve-report': {
+      const rp = DB.reports.find((x) => x.id === id);
+      const replyText = v('reply-' + id);
+      if (rp) {
+        if (replyText) {
+          rp.replies.push({ text: replyText, date: ymd(0), time: timeNow() });
+        } else if (rp.replies.length === 0) {
+          rp.replies.push({
+            text: 'Issue acknowledged and resolved by Authorized Personnel.',
+            date: ymd(0),
+            time: timeNow()
+          });
+        }
+        rp.resolved = true;
+        rp.read = true;
+        rp.studentUnread = true;
+      }
+      toast('Reply sent & report marked as resolved.');
+      return render();
+    }
+
+    case 'view-qr': {
+      const r = DB.reqs.find((x) => x.id === id);
+      if (r) {
+        S.last = r;
+        return go('s-qr');
+      }
+      return;
+    }
+
+    case 'save-student': {
+      const data = { sid: v('f-sid'), name: v('f-name'), section: v('f-sec'), registered: v('f-reg') === 'yes' };
+      if (!data.sid || !data.name || !data.section) return toast('Fill in all fields.');
+      const existing = DB.students.find((s) => s.sid === data.sid);
+      if (existing) Object.assign(existing, data); else DB.students.push(data);
+      toast(existing ? 'Student updated' : 'Student added');
+      S.edit = null;
+      return render();
+    }
+
+    case 'edit-student':   S.edit = id; return render();
+    case 'cancel-edit':    S.edit = null; return render();
+    case 'toggle-room': { const r = roomOf(id); r.available = !r.available; return render(); }
+    case 'toggle-acc':  { const a = DB.accessories.find((x) => x.id === id); a.available = !a.available; return render(); }
+
+    case 'add-stock': {
+      const a = DB.accessories.find((x) => x.id === id);
+      const qty = parseInt(v('add-' + id), 10);
+      if (!a) return;
+      if (!qty || qty < 1) return toast('Enter a quantity of 1 or more.');
+      a.total += qty;
+      toast(`Added ${qty}. New total: ${a.total} ${a.name}`);
+      return render();
+    }
+
+    case 'set-stock': {
+      const a = DB.accessories.find((x) => x.id === id);
+      const qty = parseInt(v('set-' + id), 10);
+      if (!a) return;
+      if (isNaN(qty) || qty < 0) return toast('Enter a valid quantity.');
+      const out = accBorrowedCount(a.name);
+      if (qty < out) return toast(`Not allowed. ${out} currently borrowed.`);
+      a.total = qty;
+      toast(`Updated: ${a.total} total ${a.name}`);
+      return render();
+    }
+
+    case 'add-room': {
+      if (!v('r-name')) return toast('Enter a room name.');
+      DB.rooms.push({ id: 'R' + Date.now(), name: v('r-name'), type: v('r-type'), available: true });
+      toast('Room added'); return render();
+    }
+
+    case 'add-acc': {
+      if (!v('a-name')) return toast('Enter an accessory name.');
+      const qty = Math.max(1, parseInt(v('a-qty'), 10) || 1);
+      DB.accessories.push({ id: 'A' + Date.now(), name: v('a-name'), total: qty, available: true });
+      toast('Accessory added'); return render();
+    }
+
+    case 'add-sched': {
+      if (!v('s-sec') || !v('s-start') || !v('s-end')) return toast('Fill in all fields.');
+      DB.schedules.push({ id: Date.now(), room: v('s-room'), section: v('s-sec'), day: v('s-day'), start: v('s-start'), end: v('s-end') });
+      toast('Schedule added'); return render();
+    }
+
+    case 'del-sched':
+      DB.schedules = DB.schedules.filter((s) => String(s.id) !== id);
+      return render();
+
+    case 'detail':       S.detail = id; return render();
+    case 'close-detail': S.detail = null; return render();
+
+    case 'approve': {
+      const r = DB.reqs.find((x) => x.id === id);
+      r.status = 'approved';
+      r.code = newCode();
+      const st = DB.students.find((s) => s.sid === r.sid);
+      r.qrWindow = getQrWindow(r.room, st ? st.section : '');
+      toast('Request approved & Transaction QR generated'); return render();
+    }
+
+    case 'reject': {
+      const r = DB.reqs.find((x) => x.id === id);
+      r.status = 'rejected'; r.note = 'Rejected by Authorized Personnel';
+      toast('Request rejected'); return render();
+    }
+
+    case 'return': {
+      const r = DB.reqs.find((x) => x.id === id);
+      r.returned = true;
+      r.kioskState = 'RETURNED';
+      toast('Transaction status = RETURNED'); return render();
+    }
+
+    case 'exception': {
+      const r = DB.reqs.find((x) => x.id === id);
+      r.kioskState = 'RETURN EXCEPTION';
+      toast('Transaction status = RETURN EXCEPTION'); return render();
+    }
+
+  }
 });
-toast('Problem report sent! Authorized Personnel has been notified.');
-return render();
-}
-case 'reply-report': {
-const rp = DB.reports.find((x) => x.id === id);
-const replyText = v('reply-' + id);
-if (!replyText) return toast('Please enter a reply message first.');
-if (rp) {
-rp.replies.push({
-text: replyText,
-date: ymd(0),
-time: new Date().toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })
-});
-rp.read = true;
-rp.studentUnread = true;
-}
-toast('Reply sent to student!');
-return render();
-}
-case 'resolve-report': {
-const rp = DB.reports.find((x) => x.id === id);
-const replyText = v('reply-' + id);
-if (rp) {
-if (replyText) {
-rp.replies.push({
-text: replyText,
-date: ymd(0),
-time: new Date().toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })
-});
-} else if (rp.replies.length === 0) {
-rp.replies.push({
-text: 'Issue acknowledged and resolved by Authorized Personnel.',
-date: ymd(0),
-time: new Date().toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })
-});
-}
-rp.resolved = true;
-rp.read = true;
-rp.studentUnread = true;
-}
-toast('Reply sent & report marked as resolved.');
-return render();
-}
-case 'view-qr': {
-const r = DB.reqs.find((x) => x.id === id);
-if (r) {
-S.last = r;
-return go('s-qr');
-}
-return;
-}
-case 'save-student': {
-const data = { sid: v('f-sid'), name: v('f-name'), section: v('f-sec'), registered: v('f-reg') === 'yes' };
-if (!data.sid || !data.name || !data.section) return toast('Fill in all fields.');
-const existing = DB.students.find((s) => s.sid === data.sid);
-if (existing) Object.assign(existing, data); else DB.students.push(data);
-toast(existing ? 'Student updated' : 'Student added');
-S.edit = null;
-return render();
-}
-case 'edit-student':   S.edit = id; return render();
-case 'cancel-edit':    S.edit = null; return render();
-case 'toggle-room': { const r = roomOf(id); r.available = !r.available; return render(); }
-case 'toggle-acc':  { const a = DB.accessories.find((x) => x.id === id); a.available = !a.available; return render(); }
-case 'add-room': {
-if (!v('r-name')) return toast('Enter a room name.');
-DB.rooms.push({ id: 'R' + Date.now(), name: v('r-name'), type: v('r-type'), available: true });
-toast('Room added'); return render();
-}
-case 'add-acc': {
-if (!v('a-name')) return toast('Enter an accessory name.');
-const qty = Math.max(1, parseInt(v('a-qty'), 10) || 1);
-DB.accessories.push({ id: 'A' + Date.now(), name: v('a-name'), total: qty, available: true });
-toast('Accessory added'); return render();
-}
-case 'add-sched': {
-if (!v('s-sec') || !v('s-start') || !v('s-end')) return toast('Fill in all fields.');
-DB.schedules.push({ id: Date.now(), room: v('s-room'), section: v('s-sec'), day: v('s-day'), start: v('s-start'), end: v('s-end') });
-toast('Schedule added'); return render();
-}
-case 'del-sched':
-DB.schedules = DB.schedules.filter((s) => String(s.id) !== id);
-return render();
-case 'detail':       S.detail = id; return render();
-case 'close-detail': S.detail = null; return render();
-case 'approve': {
-const r = DB.reqs.find((x) => x.id === id);
-r.status = 'approved';
-r.code = newCode();
-const st = DB.students.find((s) => s.sid === r.sid);
-r.qrWindow = getQrWindow(r.room, st ? st.section : '');
-toast('Request approved & Transaction QR generated'); return render();
-}
-case 'reject': {
-const r = DB.reqs.find((x) => x.id === id);
-r.status = 'rejected'; r.note = 'Rejected by Authorized Personnel';
-toast('Request rejected'); return render();
-}
-case 'return': {
-const r = DB.reqs.find((x) => x.id === id);
-r.returned = true;
-r.kioskState = 'RETURNED';
-toast('Transaction status = RETURNED'); return render();
-}
-case 'exception': {
-const r = DB.reqs.find((x) => x.id === id);
-r.kioskState = 'RETURN EXCEPTION';
-toast('Transaction status = RETURN EXCEPTION'); return render();
-}}
-});
+
 document.addEventListener('change', (e) => {
-if (e.target.id === 'room')  document.getElementById('info').innerHTML = roomInfo(e.target.value);
-if (e.target.id === 'flt')   { S.filter = e.target.value; render(); }
-if (e.target.id === 'per')   { S.period = e.target.value; render(); }
+  if (e.target.id === 'room')  document.getElementById('info').innerHTML = roomInfo(e.target.value);
+  if (e.target.id === 'flt')   { S.filter = e.target.value; render(); }
+  if (e.target.id === 'per')   { S.period = e.target.value; render(); }
 });
+
 document.addEventListener('input', (e) => {
-if (e.target.id !== 'q') return;
-S.q = e.target.value;
-document.getElementById('rows').innerHTML =
-studentRows() || 'No matching students.';
+  if (e.target.id !== 'q') return;
+  S.q = e.target.value;
+  document.getElementById('rows').innerHTML =
+    studentRows() || '<tr><td colspan="5">No matching students.</td></tr>';
 });
+
 window.addEventListener('hashchange', () => {
-if ((location.hash.slice(1) || 'home') !== S.route) render();
+  if ((location.hash.slice(1) || 'home') !== S.route) render();
 });
+
 render();
+
 /* Enter key triggers the primary action button inside forms/panels */
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter') return;
