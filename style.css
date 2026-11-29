@@ -1276,9 +1276,37 @@ ol.steps-list {
   margin-top: 32px;
 }
 
+/* Landing layout (copied from the edited screenshot) */
+.hero h1 {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--maroon);
+  line-height: 1.25;
+}
+
+.hero p {
+  max-width: 100%;
+  color: var(--ink);
+}
+
 @media (max-width: 700px) {
   .hero {
     justify-content: flex-start;
-    padding-top: clamp(20px, 5vh, 44px);
+    padding-top: 44px;
+  }
+  .hero p {
+    font-size: 12px;
+    line-height: 1.55;
+    margin: 28px -6px 0;
+  }
+  .cta {
+    max-width: 240px;
+    gap: 14px;
+    margin-top: 56px;
+  }
+  .cta .btn.lg {
+    padding: 15px 22px;
   }
 }
