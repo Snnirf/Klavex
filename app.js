@@ -9,16 +9,39 @@ const ymd = (daysAgo = 0) => {
 
 const DB = {
   students: [
-    { sid: '2023-00123-BN-0', name: 'Liam Carter',  section: 'BSIT 3-1', registered: true },
-    { sid: '2023-00456-BN-0', name: 'Emily Brooks', section: 'BSIT 2-1', registered: true },
-    { sid: '2023-00789-BN-0', name: 'Noah Bennett', section: 'BSIT 1-1', registered: false }
+    { sid: '2023-00020-BN-0', name: 'Candice Valdecanas',           section: 'BSIT 4-1',  registered: true },
+    { sid: '2023-00073-BN-0', name: 'John Gabriel Victoriano',      section: 'BSIT 4-1',  registered: true },
+    { sid: '2023-00216-BN-0', name: 'Pauleen Fraxene Buenaventura', section: 'BSIT 4-1',  registered: true },
+    { sid: '2023-00494-BN-0', name: 'Rachelle Ann Yia',             section: 'BSCPE 4-1', registered: true },
+    { sid: '2023-00475-BN-0', name: 'Karel Mirana',                 section: 'BSCPE 4-1', registered: true },
+    { sid: '2023-00428-BN-0', name: 'Frinna Mae Candelaria',        section: 'BSCPE 4-1', registered: true },
+    { sid: '2023-00123-BN-0', name: 'Rose Panagsagan',              section: 'BSCPE 4-1', registered: false }
   ],
   rooms: [
-    { id: 'R204', name: 'Room 204',       type: 'Classroom',  available: true },
-    { id: 'R205', name: 'Room 205',       type: 'Classroom',  available: true },
-    { id: 'CL1',  name: 'Computer Lab 1', type: 'Laboratory', available: true },
-    { id: 'CL2',  name: 'Computer Lab 2', type: 'Laboratory', available: true },
-    { id: 'CH1',  name: 'Chemistry Lab',  type: 'Laboratory', available: false }
+   
+    { id: 'R101',  name: 'Room 101',         type: 'Classroom',  available: true },
+    { id: 'R102',  name: 'Room 102',         type: 'Classroom',  available: true },
+    { id: 'R103',  name: 'Room 103',         type: 'Classroom',  available: false },
+    { id: 'CL104', name: 'Computer Lab 104', type: 'Laboratory', available: true },
+    { id: 'CL105', name: 'Computer Lab 105', type: 'Laboratory', available: false },
+
+    { id: 'R201',  name: 'Room 201',         type: 'Classroom',  available: true },
+    { id: 'R202',  name: 'Room 202',         type: 'Classroom',  available: false },
+    { id: 'R203',  name: 'Room 203',         type: 'Classroom',  available: true },
+    { id: 'CL204', name: 'Computer Lab 204', type: 'Laboratory', available: true },
+    { id: 'CL205', name: 'Computer Lab 205', type: 'Laboratory', available: false },
+
+    { id: 'R301',  name: 'Room 301',         type: 'Classroom',  available: true },
+    { id: 'R302',  name: 'Room 302',         type: 'Classroom',  available: true },
+    { id: 'R303',  name: 'Room 303',         type: 'Classroom',  available: false },
+    { id: 'CL304', name: 'Computer Lab 304', type: 'Laboratory', available: true },
+    { id: 'CL305', name: 'Computer Lab 305', type: 'Laboratory', available: false },
+
+    { id: 'R401',  name: 'Room 401',         type: 'Classroom',  available: true },
+    { id: 'R402',  name: 'Room 402',         type: 'Classroom',  available: false },
+    { id: 'R403',  name: 'Room 403',         type: 'Classroom',  available: true },
+    { id: 'CL404', name: 'Computer Lab 404', type: 'Laboratory', available: true },
+    { id: 'CL405', name: 'Computer Lab 405', type: 'Laboratory', available: false }
   ],
   accessories: [
     { id: 'A1', name: 'HDMI cable',     total: 5, available: true },
@@ -26,33 +49,48 @@ const DB = {
     { id: 'A3', name: 'Extension cord', total: 2, available: false }
   ],
   schedules: [
-    { id: 1, room: 'R204', section: 'BSIT 3-1', day: 'Mon', start: '08:00', end: '10:00' },
-    { id: 2, room: 'CL1',  section: 'BSIT 3-1', day: 'Tue', start: '13:00', end: '16:00' },
-    { id: 3, room: 'R205', section: 'BSIT 2-1', day: 'Wed', start: '09:00', end: '11:00' },
-    { id: 4, room: 'CL2',  section: 'BSIT 2-1', day: 'Thu', start: '10:00', end: '13:00' }
+ 
+    { id: 1,  room: 'R101',  section: 'BSIT 4-1', day: 'Mon', start: '08:00', end: '10:00' },
+    { id: 2,  room: 'CL104', section: 'BSIT 4-1', day: 'Tue', start: '13:00', end: '16:00' },
+    { id: 3,  room: 'R201',  section: 'BSIT 4-1', day: 'Wed', start: '09:00', end: '11:00' },
+    { id: 4,  room: 'R301',  section: 'BSIT 4-1', day: 'Thu', start: '10:00', end: '12:00' },
+    { id: 5,  room: 'CL304', section: 'BSIT 4-1', day: 'Fri', start: '13:00', end: '16:00' },
+    { id: 6,  room: 'R401',  section: 'BSIT 4-1', day: 'Mon', start: '14:00', end: '16:00' },
+
+    { id: 7,  room: 'R102',  section: 'BSCPE 4-1', day: 'Tue', start: '08:00', end: '10:00' },
+    { id: 8,  room: 'R203',  section: 'BSCPE 4-1', day: 'Wed', start: '13:00', end: '15:00' },
+    { id: 9,  room: 'CL204', section: 'BSCPE 4-1', day: 'Thu', start: '13:00', end: '16:00' },
+    { id: 10, room: 'R302',  section: 'BSCPE 4-1', day: 'Fri', start: '08:00', end: '10:00' },
+    { id: 11, room: 'R403',  section: 'BSCPE 4-1', day: 'Sat', start: '09:00', end: '12:00' },
+    { id: 12, room: 'CL404', section: 'BSCPE 4-1', day: 'Sat', start: '13:00', end: '16:00' }
+  ],
+  accessories: [
+    { id: 'A1', name: 'HDMI cable',     total: 9, available: true },
+    { id: 'A2', name: 'TV remote',      total: 7, available: true },
+    { id: 'A3', name: 'Extension cord', total: 2, available: false }
   ],
   reqs: [
-    { id: 'TX-0001', sid: '2023-00456-BN-0', name: 'Emily Brooks', room: 'R205', acc: ['HDMI cable'],
+    { id: 'TX-0001', sid: '2023-00494-BN-0', name: 'Rachelle Ann Yia', room: 'R205', acc: ['HDMI cable'],
       status: 'approved', kioskState: 'ACTIVE BORROWING', returned: false, date: ymd(1), time: '7:40 AM', code: 'KT-7K2Q9',
       qrWindow: '08:30 – 11:30 (30 mins before to 30 mins after class)' },
-    { id: 'TX-0002', sid: '2023-00123-BN-0', name: 'Liam Carter',  room: 'CL2', acc: [],
+    { id: 'TX-0002', sid: '2023-00020-BN-0', name: 'Candice Valdecanas', room: 'CL2', acc: [],
       status: 'pending', kioskState: '', returned: false, date: ymd(0), time: '8:05 AM',
       note: 'Schedule does not match – Forwarded to Authorized Personnel review' },
-    { id: 'TX-0003', sid: '2023-00456-BN-0', name: 'Emily Brooks', room: 'CL2', acc: ['TV remote'],
+    { id: 'TX-0003', sid: '2023-00475-BN-0', name: 'Karel Mirana', room: 'CL2', acc: ['TV remote'],
       status: 'approved', kioskState: 'RETURNED', returned: true, date: ymd(3), time: '1:10 PM', code: 'KT-3M8D1',
       qrWindow: '09:30 – 13:30 (30 mins before to 30 mins after class)' },
-    { id: 'TX-0004', sid: '2023-00789-BN-0', name: 'Noah Bennett', room: 'R204', acc: [],
+    { id: 'TX-0004', sid: '2023-00123-BN-0', name: 'Rose Panagsagan', room: 'R204', acc: [],
       status: 'rejected', kioskState: '', returned: false, date: ymd(2), time: '9:15 AM',
       note: 'INVALID: Student ID number is not registered.' },
-    { id: 'TX-0005', sid: '2023-00123-BN-0', name: 'Liam Carter',  room: 'CL1', acc: ['HDMI cable'],
+    { id: 'TX-0005', sid: '2023-00073-BN-0', name: 'John Gabriel Victoriano', room: 'CL1', acc: ['HDMI cable'],
       status: 'approved', kioskState: 'RETURNED', returned: true, date: ymd(5), time: '12:50 PM', code: 'KT-9X4B2',
       qrWindow: '12:30 – 16:30 (30 mins before to 30 mins after class)' }
   ],
   reports: [
     {
       id: 'RP-001',
-      sid: '2023-00456-BN-0',
-      name: 'Emily Brooks',
+      sid: '2023-00494-BN-0',
+      name: 'Rachelle Ann Yia',
       category: 'Kiosk Door Did Not Auto-Open',
       room: 'Room 205',
       message: 'Scanned my QR code at the kiosk for Room 205, status updated but the compartment door did not auto-open.',
@@ -484,16 +522,15 @@ function studentInfo() {
       <p class="lead" style="margin-bottom:0">Log in using your registered Student ID number.</p>
 
       <label for="nm">Student name</label>
-      <input id="nm" type="text" autocomplete="name" placeholder="Liam Carter">
+      <input id="nm" type="text" autocomplete="name" placeholder="Name">
 
       <label for="sid">Student ID number</label>
-      <input id="sid" type="text" placeholder="2023-00123-BN-0">
+      <input id="sid" type="text" placeholder="Student ID">
 
       <div class="row" style="margin-top:18px">
         <button class="btn" data-act="login-student">Log In</button>
         <button class="btn ghost" data-go="home">Back</button>
       </div>
-      <p class="hint">Demo: 2023-00123-BN-0 Liam Carter · 2023-00456-BN-0 Emily Brooks · 2023-00789-BN-0 Noah Bennett (Unregistered / Invalid)</p>
     </div>`;
 }
 
@@ -586,7 +623,6 @@ function sRequest() {
     ? freeRooms.map((r) => `<option value="${r.id}">${r.name} (${r.type})</option>`).join('')
     : '<option value="" disabled selected>No available rooms right now</option>';
 
-  /* Equipment na 0 stock: visible pa rin pero disabled / hindi clickable */
   const accBoxes = DB.accessories.map((a) => {
     const avail = accAvailableCount(a);
     const ok = isAccFree(a);
@@ -779,7 +815,6 @@ function personnelLogin() {
         <button class="btn" data-act="login-personnel">Continue</button>
         <button class="btn ghost" data-go="home">Back</button>
       </div>
-      <p class="hint">Demo: admin / admin123</p>
     </div>`;
 }
 
@@ -903,7 +938,7 @@ function pStudents() {
         <div><label for="f-name">Name</label>
           <input id="f-name" type="text" value="${esc(e.name || '')}"></div>
         <div><label for="f-sec">Section</label>
-          <input id="f-sec" type="text" value="${esc(e.section || '')}" placeholder="BSIT 3-1"></div>
+          <input id="f-sec" type="text" value="${esc(e.section || '')}" placeholder="BSIT 4-1"></div>
         <div><label for="f-reg">Registered</label>
           <select id="f-reg">
             <option value="yes" ${e.registered === false ? '' : 'selected'}>Yes</option>
@@ -989,7 +1024,7 @@ function pSchedules() {
       <div class="form-grid">
         <div><label for="s-room">Room</label>
           <select id="s-room">${DB.rooms.map((r) => `<option value="${r.id}">${r.name}</option>`).join('')}</select></div>
-        <div><label for="s-sec">Section</label><input id="s-sec" type="text" placeholder="BSIT 3-1"></div>
+        <div><label for="s-sec">Section</label><input id="s-sec" type="text" placeholder="BSIT 4-1"></div>
         <div><label for="s-day">Day</label>
           <select id="s-day">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => `<option>${d}</option>`).join('')}</select></div>
         <div><label for="s-start">Start</label><input id="s-start" type="text" placeholder="08:00"></div>
