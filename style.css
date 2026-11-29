@@ -1250,3 +1250,35 @@ ol.steps-list {
   .stackable td[colspan]::before { content: none; }
   .stackable td .row { justify-content: flex-end; }
 }
+
+/* Landing page polish */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 -8%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 30%, var(--gold-glow) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 70%, rgba(122, 20, 36, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero p {
+  margin-top: 20px;
+}
+
+.cta {
+  margin-top: 32px;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    justify-content: flex-start;
+    padding-top: clamp(20px, 5vh, 44px);
+  }
+}
